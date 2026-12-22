@@ -1,69 +1,109 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Calculator Pro",
-  description: "Terms and Conditions for Calculator Pro.",
+  title: "Terms & Conditions",
+  description: `Terms and Conditions for ${siteConfig.name} and its Android applications, including Calculator Pro.`,
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
-export default function Terms() {
+export default function TermsPage() {
   return (
-    <div className="container mx-auto px-4 py-16 max-w-4xl">
-      <h1 className="text-4xl font-bold mb-8">Terms & Conditions</h1>
-      
-      <div className="prose prose-slate dark:prose-invert max-w-none space-y-6">
-        <p className="text-muted-foreground">Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
-        
+    <div className="container mx-auto max-w-4xl px-4 sm:px-6 py-16 md:py-20">
+      <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
+        Legal
+      </p>
+      <h1 className="text-4xl font-bold tracking-tight text-foreground mb-4">
+        Terms & Conditions
+      </h1>
+      <p className="text-sm text-muted-foreground mb-10">
+        Last Updated: July 2025 • {siteConfig.name}
+      </p>
+
+      <div className="space-y-8 text-base leading-relaxed text-muted-foreground">
         <p>
-          By downloading or using the Calculator Pro app, these terms will automatically apply to you. 
-          You should make sure therefore that you read them carefully before using the app.
+          By downloading or using applications published by{" "}
+          <strong className="text-foreground">{siteConfig.name}</strong>{" "}
+          (including Calculator Pro), these terms automatically apply to you.
+          Please read them carefully before using our apps.
         </p>
 
-        <section>
-          <h2 className="text-2xl font-semibold mt-8 mb-4">1. License and Usage</h2>
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold text-foreground">
+            1. License and Usage
+          </h2>
           <p>
-            You are not allowed to copy or modify the app, any part of the app, or our trademarks in any way. 
-            You are not allowed to attempt to extract the source code of the app, and you also shouldn't try 
-            to translate the app into other languages or make derivative versions. The app itself, and all the 
-            trademarks, copyright, database rights, and other intellectual property rights related to it, still belong to the Calculator Pro team.
+            You are not allowed to copy or modify our applications, any part of
+            them, or our trademarks in any way. You are not allowed to attempt
+            to extract the source code of our apps, and you should not try to
+            translate them into other languages or make derivative versions. The
+            apps themselves, and all trademarks, copyright, database rights, and
+            other intellectual property rights related to them, remain the
+            property of {siteConfig.name}.
           </p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mt-8 mb-4">2. Liability and Disclaimer</h2>
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold text-foreground">
+            2. Liability and Disclaimer
+          </h2>
           <p>
-            Calculator Pro is provided "as is" and "as available" without any warranties of any kind. 
-            While we strive for absolute accuracy in all mathematical operations and financial tools (such as EMI, GST, or Interest calculators), 
-            we cannot guarantee that the results will be 100% error-free in all circumstances. 
+            Our applications, including Calculator Pro, are provided &quot;as
+            is&quot; and &quot;as available&quot; without warranties of any
+            kind. While we strive for accuracy in all mathematical operations
+            and financial tools (such as EMI, GST, or Interest calculators), we
+            cannot guarantee that results will be 100% error-free in all
+            circumstances.
           </p>
-          <p className="mt-4">
-            You agree that reliance on any calculations provided by the application for financial, scientific, or critical engineering 
-            decisions is strictly at your own risk. Calculator Pro and its developers will not be liable for any direct, indirect, 
-            incidental, or consequential damages resulting from the use of or inability to use the application.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mt-8 mb-4">3. Third-Party Connections</h2>
           <p>
-            Calculator Pro is an offline application. It does not require an active internet connection to perform its core functions.
-            However, downloading the app or receiving updates requires a connection to the Google Play Store, and Google's respective Terms of Service apply to those actions.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mt-8 mb-4">4. Updates to the App</h2>
-          <p>
-            The app is currently available on Android. The requirements for the system (and for any additional systems we decide 
-            to extend the availability of the app to) may change, and you will need to download the updates if you want to keep using the app. 
-            We do not promise that it will always update the app so that it is relevant to you and/or works with the Android version that you have installed on your device.
+            You agree that reliance on any calculations or information provided
+            by our applications for financial, scientific, legal, career, or
+            critical engineering decisions is strictly at your own risk.{" "}
+            {siteConfig.name} and its developers will not be liable for any
+            direct, indirect, incidental, or consequential damages resulting
+            from the use of or inability to use our applications.
           </p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mt-8 mb-4">5. Contact</h2>
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold text-foreground">
+            3. Third-Party Connections
+          </h2>
           <p>
-            If you have any questions or suggestions regarding our Terms and Conditions, please contact us at:
-            <a href="mailto:support@calculatorpro.app" className="text-primary hover:underline ml-1">support@calculatorpro.app</a>.
+            Calculator Pro is an offline application and does not require an
+            active internet connection to perform its core functions.
+            Downloading apps or receiving updates requires a connection to the
+            Google Play Store, and Google&apos;s respective Terms of Service
+            apply to those actions.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold text-foreground">
+            4. Updates to the Applications
+          </h2>
+          <p>
+            Our applications are built for Android. System requirements may
+            change over time, and you may need to install updates to continue
+            using an application. We do not promise that updates will always
+            support every older Android version.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold text-foreground">5. Contact</h2>
+          <p>
+            If you have any questions or suggestions regarding our Terms and
+            Conditions, please contact us at{" "}
+            <a
+              href={`mailto:${siteConfig.contact.supportEmail}`}
+              className="text-primary font-medium hover:underline"
+            >
+              {siteConfig.contact.supportEmail}
+            </a>
+            .
           </p>
         </section>
       </div>
