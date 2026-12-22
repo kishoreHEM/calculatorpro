@@ -102,8 +102,8 @@ export const appAssetsRegistry: Record<string, AppAssetConfig> = {
       },
     ],
     googlePlay: {
-      url: undefined,
-      verified: false,
+      url: "https://play.google.com/store/apps/details?id=com.justcalculator.just_calculator",
+      verified: true,
     },
     release: {
       version: undefined,
