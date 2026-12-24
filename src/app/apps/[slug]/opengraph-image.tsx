@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { siteConfig } from "@/config/site";
 import { availabilityConfig, getAppBySlug } from "@/data/apps";
 
@@ -8,6 +10,23 @@ export const size = {
   height: 630,
 };
 export const contentType = "image/png";
+
+async function loadPublicImageDataUri(
+  relativePublicPath?: string
+): Promise<string | null> {
+  if (!relativePublicPath) return null;
+  try {
+    const cleanPath = relativePublicPath.replace(/^\/+/, "");
+    const fullPath = join(process.cwd(), "public", cleanPath);
+    const buffer = await readFile(fullPath);
+    const ext = cleanPath.toLowerCase().endsWith(".png")
+      ? "image/png"
+      : "image/jpeg";
+    return `data:${ext};base64,${buffer.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
 
 export default async function Image({
   params,
@@ -25,6 +44,8 @@ export default async function Image({
       ? "Android Application"
       : availabilityConfig[app.availability].label
     : siteConfig.name;
+
+  const iconDataUri = await loadPublicImageDataUri(app?.iconImage);
 
   return new ImageResponse(
     (
@@ -97,27 +118,65 @@ export default async function Image({
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "36px",
+          }}
+        >
+          {iconDataUri && (
+            <div
+              style={{
+                width: "160px",
+                height: "160px",
+                borderRadius: "36px",
+                overflow: "hidden",
+                display: "flex",
+                boxShadow: "0 18px 40px rgba(15, 37, 87, 0.16)",
+                border: "2px solid #e2e8f0",
+                background: "#ffffff",
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src={iconDataUri}
+                alt={`${title} icon`}
+                width={160}
+                height={160}
+                style={{ width: "160px", height: "160px", objectFit: "cover" }}
+              />
+            </div>
+          )}
+
           <div
             style={{
-              fontSize: "68px",
-              fontWeight: 800,
-              lineHeight: 1.08,
-              letterSpacing: "-0.02em",
-              color: "#0F2557",
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+              flex: 1,
             }}
           >
-            {title}
-          </div>
-          <div
-            style={{
-              fontSize: "30px",
-              color: "#475569",
-              maxWidth: "920px",
-              lineHeight: 1.35,
-            }}
-          >
-            {subtitle}
+            <div
+              style={{
+                fontSize: "64px",
+                fontWeight: 800,
+                lineHeight: 1.08,
+                letterSpacing: "-0.02em",
+                color: "#0F2557",
+              }}
+            >
+              {title}
+            </div>
+            <div
+              style={{
+                fontSize: "28px",
+                color: "#475569",
+                lineHeight: 1.35,
+              }}
+            >
+              {subtitle}
+            </div>
           </div>
         </div>
 

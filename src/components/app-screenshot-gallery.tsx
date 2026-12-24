@@ -14,16 +14,25 @@ import { Button } from "@/components/ui/button";
 
 function ScreenshotItem({
   shot,
+  orientation = "portrait",
   onExpand,
 }: {
   shot: AppScreenshot;
+  orientation?: "portrait" | "landscape";
   onExpand: () => void;
 }) {
   const [failed, setFailed] = useState(false);
+  const isLandscape = orientation === "landscape";
+  const cardWidth = isLandscape
+    ? "w-[86vw] sm:w-[420px] md:w-[480px]"
+    : "w-[76vw] sm:w-[270px] md:w-[280px]";
+  const aspectClass = isLandscape ? "aspect-video" : "aspect-[9/16]";
 
   if (failed) {
     return (
-      <div className="snap-start shrink-0 w-[76vw] sm:w-[270px] md:w-[280px] rounded-2xl border border-dashed border-border bg-card/70 p-6 flex flex-col items-center justify-center text-center aspect-[9/16]">
+      <div
+        className={`snap-start shrink-0 ${cardWidth} rounded-2xl border border-dashed border-border bg-card/70 p-6 flex flex-col items-center justify-center text-center ${aspectClass}`}
+      >
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-muted-foreground mb-3">
           <ImageOff className="h-5 w-5" />
         </div>
@@ -36,12 +45,14 @@ function ScreenshotItem({
   }
 
   return (
-    <figure className="group snap-start shrink-0 w-[76vw] sm:w-[270px] md:w-[280px] overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md flex flex-col">
+    <figure
+      className={`group snap-start shrink-0 ${cardWidth} overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md flex flex-col`}
+    >
       <button
         type="button"
         onClick={onExpand}
         aria-label={`View larger screenshot: ${shot.alt}`}
-        className="relative aspect-[9/16] w-full overflow-hidden bg-muted cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={`relative ${aspectClass} w-full overflow-hidden bg-muted cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -67,9 +78,11 @@ function ScreenshotItem({
 export function AppScreenshotGallery({
   appName,
   screenshots,
+  orientation = "portrait",
 }: {
   appName: string;
   screenshots: AppScreenshot[];
+  orientation?: "portrait" | "landscape";
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -103,17 +116,21 @@ export function AppScreenshotGallery({
   };
 
   if (screenshots.length === 0) {
+    const isLandscape = orientation === "landscape";
     return (
       <div className="rounded-2xl border border-dashed border-border bg-card/60 p-8 sm:p-10 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/8 text-primary mb-4">
           <ImageIcon className="h-6 w-6" />
         </div>
         <h3 className="text-base font-semibold text-foreground mb-1.5">
-          Official screenshots coming soon
+          {isLandscape
+            ? "Official landscape gameplay screenshots coming soon"
+            : "Official screenshots coming soon"}
         </h3>
         <p className="text-sm text-muted-foreground max-w-md mx-auto">
-          Official Android screenshots for {appName} will be published here
-          soon.
+          {isLandscape
+            ? `Authentic widescreen (16:9 landscape) Android gameplay screenshots for ${appName} will be published here soon.`
+            : `Official Android screenshots for ${appName} will be published here soon.`}
         </p>
       </div>
     );
@@ -160,6 +177,7 @@ export function AppScreenshotGallery({
           <ScreenshotItem
             key={shot.src}
             shot={shot}
+            orientation={orientation}
             onExpand={() => setActiveIndex(index)}
           />
         ))}
@@ -175,7 +193,7 @@ export function AppScreenshotGallery({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-md w-full flex flex-col items-center"
+            className={`relative ${orientation === "landscape" ? "max-w-4xl" : "max-w-md"} w-full flex flex-col items-center`}
           >
             <div className="flex w-full items-center justify-between mb-3 text-white">
               <span className="text-xs font-medium opacity-80">

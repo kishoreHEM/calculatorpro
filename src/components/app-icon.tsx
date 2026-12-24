@@ -14,6 +14,7 @@ import {
   Coins,
   Copy,
   Crop,
+  Crosshair,
   Eraser,
   FileText,
   Flag,
@@ -24,7 +25,9 @@ import {
   Layers,
   ListChecks,
   MessageSquareText,
+  Monitor,
   Percent,
+  Rocket,
   Scale,
   ScanText,
   Search,
@@ -34,6 +37,7 @@ import {
   Sparkles,
   Trophy,
   WifiOff,
+  Wrench,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -47,6 +51,7 @@ const appIconMap: Record<AppIconKey, LucideIcon> = {
   "check-square": CheckSquare,
   "gamepad-2": Gamepad2,
   "message-square-text": MessageSquareText,
+  rocket: Rocket,
 };
 
 const featureIconMap: Record<FeatureIconKey, LucideIcon> = {
@@ -81,6 +86,10 @@ const featureIconMap: Record<FeatureIconKey, LucideIcon> = {
   copy: Copy,
   "share-2": Share2,
   "message-square-text": MessageSquareText,
+  rocket: Rocket,
+  crosshair: Crosshair,
+  monitor: Monitor,
+  wrench: Wrench,
 };
 
 export function AppIconTile({

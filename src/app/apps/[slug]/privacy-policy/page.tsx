@@ -90,22 +90,26 @@ export default async function AppPrivacyPolicyPage({
           </section>
         ))}
 
-        <section className="space-y-3 pt-4 border-t border-border">
-          <h2 className="text-xl sm:text-2xl font-semibold text-foreground">
-            Contact Us
-          </h2>
-          <p className="text-muted-foreground">
-            If you have any questions or suggestions about the Privacy Policy
-            for {app.name}, please contact us at{" "}
-            <a
-              href={`mailto:${app.support.email}`}
-              className="font-medium text-primary hover:underline"
-            >
-              {app.support.email}
-            </a>
-            .
-          </p>
-        </section>
+        {!app.privacyPolicy.sections.some((s) =>
+          /contact/i.test(s.heading)
+        ) && (
+          <section className="space-y-3 pt-4 border-t border-border">
+            <h2 className="text-xl sm:text-2xl font-semibold text-foreground">
+              Contact Us
+            </h2>
+            <p className="text-muted-foreground">
+              If you have any questions or suggestions about the Privacy Policy
+              for {app.name}, please contact us at{" "}
+              <a
+                href={`mailto:${app.support.email}`}
+                className="font-medium text-primary hover:underline"
+              >
+                {app.support.email}
+              </a>
+              .
+            </p>
+          </section>
+        )}
       </div>
     </div>
   );

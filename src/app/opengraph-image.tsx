@@ -92,7 +92,7 @@ export default function Image() {
         >
           <span>
             Calculator Pro • Cam DocScanner • India Govt Jobs Alerts • To Do Pro
-            • Tetris Pro • Wipetext
+            • Tetris Pro • Wipetext • Space Impact X
           </span>
           <span style={{ color: "#0F2557", fontWeight: 600 }}>
             Mobile App Studio

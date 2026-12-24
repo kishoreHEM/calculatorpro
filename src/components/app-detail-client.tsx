@@ -165,6 +165,22 @@ export function AppDetailClient({
                       </dd>
                     </div>
                   )}
+                  {app.orientation && (
+                    <div className="flex items-center justify-between gap-4 border-b border-border/60 pb-3">
+                      <dt className="text-muted-foreground">Orientation</dt>
+                      <dd className="font-medium text-foreground capitalize">
+                        {app.orientation}
+                      </dd>
+                    </div>
+                  )}
+                  {app.gameEngine && (
+                    <div className="flex items-center justify-between gap-4 border-b border-border/60 pb-3">
+                      <dt className="text-muted-foreground">Engine</dt>
+                      <dd className="font-medium text-foreground">
+                        {app.gameEngine}
+                      </dd>
+                    </div>
+                  )}
                   {app.release?.minAndroid && (
                     <div className="flex items-center justify-between gap-4 border-b border-border/60 pb-3">
                       <dt className="text-muted-foreground">Requires</dt>
@@ -196,18 +212,30 @@ export function AppDetailClient({
         <div className="container mx-auto max-w-6xl px-4 sm:px-6">
           <AppPromoBanner graphic={app.featureGraphic} />
 
-          <div className="mb-6">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
-              Visual Preview
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              App Screenshots
-            </h2>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
+                {app.orientation === "landscape"
+                  ? "Landscape Gameplay Preview"
+                  : "Visual Preview"}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                {app.orientation === "landscape"
+                  ? "Gameplay Screenshots"
+                  : "App Screenshots"}
+              </h2>
+            </div>
+            {app.orientation === "landscape" && (
+              <span className="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+                Widescreen Landscape (16:9)
+              </span>
+            )}
           </div>
 
           <AppScreenshotGallery
             appName={app.name}
             screenshots={app.screenshots}
+            orientation={app.orientation}
           />
         </div>
       </section>

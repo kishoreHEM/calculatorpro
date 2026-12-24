@@ -44,6 +44,7 @@ export const metadata: Metadata = {
     "To Do Pro",
     "Tetris Pro",
     "Wipetext",
+    "Space Impact X",
     "utility apps",
     "productivity apps",
   ],

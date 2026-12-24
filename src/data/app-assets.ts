@@ -184,6 +184,20 @@ export const appAssetsRegistry: Record<string, AppAssetConfig> = {
       minAndroid: undefined,
     },
   },
+  "space-impact-x": {
+    icon: "/apps/space-impact-x/icon.png",
+    featureGraphic: undefined,
+    screenshots: [],
+    googlePlay: {
+      url: undefined,
+      verified: false,
+    },
+    release: {
+      version: "1.0.0",
+      releaseDate: undefined,
+      minAndroid: "Android 7.0+ (API 24)",
+    },
+  },
 };
 
 export function getAppAssets(slug: string): AppAssetConfig {

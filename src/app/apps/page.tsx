@@ -5,7 +5,7 @@ import { AppCatalogGrid } from "@/components/app-catalog-grid";
 
 export const metadata: Metadata = {
   title: "Applications",
-  description: `Explore all six Android applications published by ${siteConfig.name}: Calculator Pro, Cam DocScanner, India Govt Jobs Alerts, To Do Pro, Tetris Pro, and Wipetext.`,
+  description: `Explore all seven Android applications published by ${siteConfig.name}: Calculator Pro, Cam DocScanner, India Govt Jobs Alerts, To Do Pro, Tetris Pro, Wipetext, and Space Impact X.`,
   alternates: {
     canonical: "/apps",
   },
